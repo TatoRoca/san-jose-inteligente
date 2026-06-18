@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Propuesta · Portal Ciudadano de San José · Noxis AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+<style>
+:root{
+  --ink:#3D2418; --green:#8E1E24; --green-2:#6E1419; --gold:#B8541F; --gold-2:#E8742A;
+  --paper:#FFFFFF; --paper-2:#FBF8F0; --cream:#F4EFE4;
+  --line:rgba(42,14,17,.14); --line-2:rgba(42,14,17,.08);
+  --t1:#2D2520; --t2:#6E5A4A;
+  --sans:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --disp:"Space Grotesk",-apple-system,system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9e6dc}
+body{font-family:var(--sans);color:var(--t1);font-size:10.6pt;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{width:210mm;min-height:297mm;background:var(--paper);margin:14px auto;padding:18mm 17mm 16mm;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+
+/* type */
+h1{font-family:var(--disp);font-weight:600;font-size:25pt;line-height:1.05;color:var(--ink);letter-spacing:-.01em}
+h2{font-family:var(--disp);font-weight:600;font-size:14.5pt;color:var(--green);margin:0 0 .5em;letter-spacing:-.01em}
+h3{font-family:var(--sans);font-weight:700;font-size:11pt;color:var(--ink);margin:0 0 .15em}
+p{margin:0 0 .7em}
+.eyebrow{font-weight:700;font-size:8.5pt;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--t2)}
+b,strong{font-weight:700;color:var(--ink)}
+.lead{font-size:11.4pt;color:var(--t2);line-height:1.55}
+
+/* section */
+section{margin-top:16px;break-inside:avoid}
+.rule{height:2px;background:linear-gradient(90deg,var(--gold-2),rgba(202,121,74,0));margin:.2em 0 1em;border-radius:2px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:.2em}
+.sec-n{font-family:var(--disp);font-weight:700;color:var(--gold-2);font-size:12pt}
+
+/* cover */
+.cover{border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:6px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.cover .seal{width:78px;height:auto;flex:0 0 auto}
+.cover .ct{flex:1}
+.cover h1{margin:.25em 0 .1em;max-width:15ch}
+.cover .sub{font-size:11pt;color:var(--t2);max-width:46ch}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:14px;font-size:9.6pt}
+.meta-grid .k{color:var(--t2);text-transform:uppercase;letter-spacing:.08em;font-size:7.8pt;font-weight:700}
+.meta-grid .v{color:var(--ink);font-weight:600}
+.noxis-tag{display:flex;align-items:center;gap:8px;color:var(--t2);font-size:8.6pt;letter-spacing:.04em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.noxis-tag img{height:14px;width:auto}
+
+/* lists */
+ul.clean{list-style:none;margin:.2em 0 .6em}
+ul.clean li{position:relative;padding-left:16px;margin-bottom:.28em;color:var(--t2)}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--gold-2)}
+ul.clean li b{color:var(--ink)}
+
+/* modules grid */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:.4em}
+.mod{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--paper-2)}
+.mod .mt{font-weight:700;font-size:9.8pt;color:var(--ink)}
+.mod .md{font-size:8.8pt;color:var(--t2);line-height:1.35;margin-top:1px}
+
+/* phase blocks */
+.phase{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;break-inside:avoid;background:var(--paper)}
+.phase .ph-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:.4em}
+.phase .ph-name{font-family:var(--disp);font-weight:600;font-size:11.6pt;color:var(--ink)}
+.phase .ph-name span{color:var(--gold-2)}
+.phase .ph-price{font-family:var(--disp);font-weight:700;font-size:13pt;color:var(--green);white-space:nowrap}
+.phase .ph-d{font-size:9.4pt;color:var(--t2)}
+.phase .ph-d b{color:var(--ink)}
+.chip{display:inline-block;font-size:7.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:20px;background:rgba(46,158,91,.12);color:#1f7a47;border:1px solid rgba(46,158,91,.22);vertical-align:middle}
+
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:.4em;font-size:9.8pt}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-2)}
+thead th{font-size:7.8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{border-top:2px solid var(--line);border-bottom:none;font-weight:700;color:var(--ink);font-size:10.6pt;padding-top:10px}
+tr.total td.num{font-family:var(--disp);color:var(--green)}
+
+/* callout */
+.box{border:1px solid var(--line);border-left:3px solid var(--gold-2);border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(202,121,74,.07),rgba(202,121,74,.01));padding:12px 15px;margin-top:8px}
+.box.green{border-left-color:var(--green);background:linear-gradient(90deg,rgba(91,14,22,.06),rgba(91,14,22,.0))}
+.box .bt{font-weight:700;color:var(--ink);font-size:10pt;margin-bottom:.2em}
+.fee{display:flex;gap:10px;flex-wrap:wrap;margin-top:.5em}
+.fee .f{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--paper-2)}
+.fee .f .fl{font-size:8.4pt;text-transform:uppercase;letter-spacing:.08em;color:var(--t2);font-weight:700}
+.fee .f .fv{font-family:var(--disp);font-weight:700;font-size:16pt;color:var(--green);line-height:1.1;margin-top:2px}
+.fee .f .fn{font-size:8.6pt;color:var(--t2);margin-top:2px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:.5em}
+.tl .ti{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--paper-2)}
+.tl .ti .tw{font-size:7.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.tl .ti .tn{font-weight:700;font-size:9.6pt;color:var(--ink);margin-top:1px}
+.tl .ti .td2{font-size:8.4pt;color:var(--t2)}
+
+.sign{display:flex;gap:26px;margin-top:26px}
+.sign .s{flex:1;border-top:1px solid var(--ink);padding-top:6px;font-size:8.8pt;color:var(--t2)}
+.foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:8.6pt;color:var(--t2)}
+.foot b{color:var(--ink)}
+
+@media print{
+  @page{ size:A4; margin:14mm 14mm 13mm; }
+  html,body{background:#fff}
+  .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  .page + .page{page-break-before:always}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== PÁGINA 1 ===================== -->
+<div class="page">
+
+  <div class="cover">
+    <img class="seal" src="uploads/escudo.png" alt="Escudo de San José de Chiquitos" />
+    <div class="ct">
+      <div class="eyebrow">Propuesta de servicios</div>
+      <h1>Portal Ciudadano de San José</h1>
+      <p class="sub">Plataforma de atención al vecino con análisis de datos y Panel del Alcalde. Una iniciativa técnica de Noxis&nbsp;AI.</p>
+      <div class="meta-grid">
+        <div><div class="k">Presentado a</div><div class="v">Gobierno Autónomo Municipal de San José de Chiquitos</div></div>
+        <div><div class="k">Atención</div><div class="v">Alcalde Diego Caballero · Gestión 2026–2031</div></div>
+        <div><div class="k">Fecha</div><div class="v">Junio de 2026</div></div>
+        <div><div class="k">Demostración en vivo</div><div class="v">tatoroca.github.io/san-jose-inteligente</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;margin-top:8px">
+    <span class="noxis-tag">Preparado por <img src="uploads/noxis-logo-negro.png" alt="Noxis AI" /> Noxis&nbsp;AI</span>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">01</span><h2>Resumen ejecutivo</h2></div>
+    <div class="rule"></div>
+    <p class="lead">Proponemos implementar el <b>Portal Ciudadano de San José</b>: una sola puerta para el vecino (por WhatsApp y web) donde realiza <b>trámites</b>, <b>saca ficha y cita en el Hospital Municipal Bernardino Gil Julio</b>, <b>reporta problemas</b> de su barrio y <b>responde encuestas</b>. Cada interacción alimenta un <b>Panel del Alcalde</b> que muestra, en tiempo real, dónde actuar primero y cómo orientar mejor los recursos del municipio.</p>
+    <p class="muted">San José de Chiquitos —capital de la provincia Chiquitos, con su <b>misión jesuítica Patrimonio de la Humanidad (UNESCO)</b>, el <b>Festival Internacional de Música Barroca</b>, el <b>corredor ferroviario hacia Brasil</b> y su agro-ganadería— crece como destino turístico y nodo del corredor bioceánico, con cada vez más servicios que atender. El sistema ya es demostrable hoy en <b>tatoroca.github.io/san-jose-inteligente</b>. La propuesta se ejecuta por <b>fases</b>, cada una de bajo riesgo y sin licitación, empezando por un piloto.</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">02</span><h2>El servicio</h2></div>
+    <div class="rule"></div>
+    <p>Una plataforma integral de gobierno digital, compuesta por módulos que se activan por fases:</p>
+    <div class="mods">
+      <div class="mod"><div class="mt">Reportes ciudadanos</div><div class="md">Basura, alumbrado y calles, con foto y ubicación por WhatsApp.</div></div>
+      <div class="mod"><div class="mt">Panel del Alcalde</div><div class="md">Mapa en vivo, “dónde actuar primero” y resumen para decidir con datos.</div></div>
+      <div class="mod"><div class="mt">Salud · Ficha del hospital</div><div class="md">Ficha y cita en el Hospital Municipal y centros de salud, sin filas.</div></div>
+      <div class="mod"><div class="mt">Trámites y pagos en línea</div><div class="md">Certificados, licencias, tasas, patentes e impuestos (inmuebles y vehículos), sin venir a la alcaldía.</div></div>
+      <div class="mod"><div class="mt">Encuestas de satisfacción</div><div class="md">Mide cada servicio y afina las decisiones del municipio.</div></div>
+      <div class="mod"><div class="mt">Avisos Oficiales</div><div class="md">Cortes, campañas y alertas, directo al teléfono del vecino.</div></div>
+      <div class="mod"><div class="mt">Vitrina de Obras</div><div class="md">Avance de obras y % de ejecución, a la vista de toda la ciudadanía.</div></div>
+      <div class="mod"><div class="mt">Inteligencia de gestión</div><div class="md">Prioriza zonas y problemas con evidencia; proyecta resultados.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">03</span><h2>Alcance por fases</h2></div>
+    <div class="rule"></div>
+
+    <div class="phase">
+      <div class="ph-top"><div class="ph-name"><span>Fase 1</span> · Piloto y puesta en marcha <span class="chip">Listo / demostrable</span></div><div class="ph-price">Bs 45.000</div></div>
+      <div class="ph-d">Reportes ciudadanos + Panel del Alcalde configurados con datos de San José. Incluye identidad del municipio, capacitación al equipo y <b>marcha blanca de hasta 3 meses</b>. Arranque en <b>3 semanas</b>.</div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-top"><div class="ph-name"><span>Fase 2</span> · Salud</div><div class="ph-price">Bs 48.000</div></div>
+      <div class="ph-d">Ficha y cita del <b>Hospital Municipal Bernardino Gil Julio</b> y centros de salud por WhatsApp: especialidades, turnos y recordatorios automáticos.</div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-top"><div class="ph-name"><span>Fase 3</span> · Trámites y pagos</div><div class="ph-price">Bs 42.000</div></div>
+      <div class="ph-d">Portal de trámites (certificados, licencias) y <b>pagos en línea</b>: tasas, patentes e <b>impuestos</b> (inmuebles y vehículos), con comprobante al instante y seguimiento por número.</div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-top"><div class="ph-name"><span>Fase 4</span> · Transparencia y comunicación</div><div class="ph-price">Bs 38.000</div></div>
+      <div class="ph-d">Avisos Oficiales + Encuestas de satisfacción + Vitrina de Obras. Cierra el círculo de información entre el vecino y la gestión.</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== PÁGINA 2 ===================== -->
+<div class="page">
+
+  <section style="margin-top:0">
+    <div class="sec-h"><span class="sec-n">04</span><h2>Cronograma</h2></div>
+    <div class="rule"></div>
+    <p class="muted">Las fases se incorporan de forma escalonada, coordinadas con el municipio. Cada fase se valida antes de pasar a la siguiente.</p>
+    <div class="tl">
+      <div class="ti"><div class="tw">Semanas 1–3</div><div class="tn">Fase 1</div><div class="td2">Piloto en producción</div></div>
+      <div class="ti"><div class="tw">Mes 2</div><div class="tn">Fase 2</div><div class="td2">Salud</div></div>
+      <div class="ti"><div class="tw">Mes 3</div><div class="tn">Fase 3</div><div class="td2">Trámites y pagos</div></div>
+      <div class="ti"><div class="tw">Mes 3–4</div><div class="tn">Fase 4</div><div class="td2">Sistema completo</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">05</span><h2>Inversión</h2></div>
+    <div class="rule"></div>
+
+    <h3>A. Implementación (pago por fase, una sola vez)</h3>
+    <table>
+      <thead><tr><th>Fase</th><th>Entregable</th><th class="num">Inversión (Bs)</th></tr></thead>
+      <tbody>
+        <tr><td>Fase 1</td><td>Piloto: Reportes + Panel del Alcalde</td><td class="num">45.000</td></tr>
+        <tr><td>Fase 2</td><td>Salud: ficha y cita del hospital municipal</td><td class="num">48.000</td></tr>
+        <tr><td>Fase 3</td><td>Trámites, pagos e impuestos en línea</td><td class="num">42.000</td></tr>
+        <tr><td>Fase 4</td><td>Avisos + Encuestas + Vitrina de Obras</td><td class="num">38.000</td></tr>
+        <tr class="total"><td colspan="2">Total de implementación</td><td class="num">173.000</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:14px">B. Operación y soporte (mensual)</h3>
+    <p class="muted" style="margin-bottom:.4em">Hosting, inteligencia artificial, mantenimiento, mejoras, soporte y respaldos. La mensualidad crece a medida que el municipio recibe más módulos en producción.</p>
+    <div class="fee">
+      <div class="f"><div class="fl">Meses 1–2</div><div class="fv">Incluido</div><div class="fn">Puesta en marcha del piloto (en Fase 1).</div></div>
+      <div class="f"><div class="fl">Desde el mes 3</div><div class="fv">Bs 9.000<span style="font-size:9pt;color:var(--t2)">/mes</span></div><div class="fn">Operación durante el despliegue de las fases.</div></div>
+      <div class="f"><div class="fl">Sistema completo</div><div class="fv">Bs 15.000<span style="font-size:9pt;color:var(--t2)">/mes</span></div><div class="fn">Las 4 fases en producción y aceptadas.</div></div>
+    </div>
+
+    <div class="box green">
+      <div class="bt">Resumen anualizado</div>
+      <p style="margin:0" class="muted">Operación en régimen (sistema completo): <b>Bs 180.000/año</b>. Etapa de despliegue: equivalente a <b>Bs 108.000/año</b>. La implementación (Bs 173.000) se paga una sola vez, distribuida por fases.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">06</span><h2>Modalidad de contratación</h2></div>
+    <div class="rule"></div>
+    <ul class="clean">
+      <li>Cada <b>fase de implementación</b> y cada <b>mensualidad</b> se mantiene por debajo de <b>Bs 50.000</b>, formalizándose como <b>Contratación Menor</b> (NB-SABS / DS 0181) <b>sin proceso de licitación</b>.</li>
+      <li>El esquema es <b>secuencial y validado</b>: el piloto se prueba antes de contratar la siguiente fase. Cada fase es un entregable con alcance propio.</li>
+      <li>La estructura queda <b>sujeta a la revisión y aprobación de la Unidad Jurídica y del responsable de Contrataciones</b> del GAM San José de Chiquitos, conforme a su RE-SABS.</li>
+      <li>Montos en bolivianos (Bs), con <b>emisión de factura</b>. Los precios incluyen los impuestos de ley.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">07</span><h2>Qué incluye la operación</h2></div>
+    <div class="rule"></div>
+    <div class="mods">
+      <div class="mod"><div class="mt">Infraestructura y disponibilidad</div><div class="md">Hosting, base de datos y canal de WhatsApp operativos 24/7.</div></div>
+      <div class="mod"><div class="mt">Inteligencia artificial</div><div class="md">Procesamiento del agente; cupo de mensajes incluido por mes.</div></div>
+      <div class="mod"><div class="mt">Mantenimiento y mejoras</div><div class="md">Correcciones y mejoras menores continuas.</div></div>
+      <div class="mod"><div class="mt">Soporte y capacitación</div><div class="md">Acompañamiento al equipo del municipio y respaldos periódicos.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">08</span><h2>Compromisos</h2></div>
+    <div class="rule"></div>
+    <ul class="clean">
+      <li><b>Los datos son del municipio</b> (incluida la información de salud), alojados de forma segura. Nunca se venden ni se comparten.</li>
+      <li><b>Inteligencia artificial responsable:</b> toda recomendación es explicable; el funcionario decide. Nada de bots ni manipulación.</li>
+      <li><b>Queda como activo del municipio:</b> el sistema y los datos permanecen, aunque cambie la gestión.</li>
+      <li><b>Socio técnico, sin etiqueta política.</b> Equipo local, cercano y disponible.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="sec-n">09</span><h2>Validez y próximos pasos</h2></div>
+    <div class="rule"></div>
+    <ul class="clean">
+      <li>Esta propuesta tiene una <b>validez de 30 días</b> desde su fecha de emisión.</li>
+      <li><b>Paso 1:</b> confirmación del <b>piloto (Fase 1)</b> con fecha de arranque.</li>
+      <li><b>Paso 2:</b> coordinación técnica con el área de TI / Atención Ciudadana / Salud.</li>
+      <li><b>Paso 3:</b> firma de la contratación de la Fase 1 y puesta en marcha.</li>
+    </ul>
+
+    <div class="sign">
+      <div class="s">Por el Gobierno Autónomo Municipal de San José de Chiquitos</div>
+      <div class="s">Por Noxis&nbsp;AI</div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span><b>Noxis&nbsp;AI</b> · Socio técnico · tatoroca.github.io/san-jose-inteligente · <b style="color:var(--green)">La gestión es de todos.</b></span>
+    <span>Portal Ciudadano de San José · Propuesta · Junio 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>

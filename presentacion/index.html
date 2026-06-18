@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>San José de Chiquitos · Alcaldía Inteligente · Propuesta Noxis AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+<meta name="ext-resource-dependency" content="uploads/noxis-logo-blanco.png" data-resource-id="logoBlanco" />
+<meta name="ext-resource-dependency" content="uploads/noxis-logo-negro.png" data-resource-id="logoNegro" />
+<style>
+/* ============================================================= TOKENS */
+:root{
+  --ink:#24070a;            /* deep institutional pine */
+  --navy:#330b0f;           /* green surface */
+  --navy-2:#3e1015;         /* raised panel on dark */
+  --navy-3:#561c22;         /* lines on dark */
+  --steel:#c4868d;          /* muted green text on dark */
+  --gold:#E8742A;           /* primary accent */
+  --gold-bright:#F2A968;
+  --gold-soft:rgba(232,116,42,.16);
+  --paper:#F4EFE4;          /* warm cream */
+  --paper-2:#FBF8F0;
+  --paper-line:rgba(42,14,17,.15);
+  --paper-line-2:rgba(42,14,17,.08);
+  --inkp:#2a0e11;           /* dark green ink on paper */
+  --inkp-2:#6b353a;         /* secondary on paper */
+  --live:#43C98A;           /* live / en vivo */
+  --serif:"Space Grotesk",-apple-system,system-ui,"Segoe UI",sans-serif; /* display titles */
+  --display:"Space Grotesk",-apple-system,system-ui,"Segoe UI",sans-serif;
+  --sans:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#02060d;color:#fff;font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+
+/* ============================================================= DECK / STAGE */
+#deck{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
+.slide{
+  position:absolute;inset:0;
+  display:none;align-items:center;justify-content:center;
+  padding:clamp(22px,5.2vmin,84px);
+  overflow-y:auto;overflow-x:hidden;
+}
+.slide.is-active{display:flex}
+@media (prefers-reduced-motion:no-preference){
+  .slide.is-active{animation:slIn .5s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes slIn{from{transform:translateY(12px)}to{transform:none}}
+.inner{width:100%;max-width:1180px;margin:auto}
+
+/* themes */
+.slide.dark{background:
+  radial-gradient(120% 90% at 84% -10%, #54141a 0%, rgba(84,20,26,0) 55%),
+  radial-gradient(90% 80% at 8% 116%, #460c12 0%, rgba(70,12,18,0) 60%),
+  var(--ink);
+  color:#f1e8e7}
+.slide.paper{background:
+  radial-gradient(120% 80% at 100% 0%, #fff 0%, rgba(255,255,255,0) 55%),
+  var(--paper);
+  color:var(--inkp)}
+
+/* ============================================================= TYPE */
+.eyebrow{
+  font-family:var(--sans);font-weight:700;white-space:nowrap;
+  font-size:clamp(10px,1.55vmin,15px);letter-spacing:.32em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.7em;
+}
+.dark .eyebrow{color:var(--gold-bright)}
+.paper .eyebrow{color:#a7582b}
+.eyebrow::before{content:"";width:clamp(20px,3.2vmin,42px);height:1px;background:currentColor;opacity:.7}
+.eyebrow.nolead::before{display:none}
+
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+.t-hero{font-size:clamp(34px,8.4vmin,104px);line-height:.98}
+.t-xl{font-size:clamp(28px,6.1vmin,72px)}
+.t-lg{font-size:clamp(24px,4.7vmin,54px)}
+.lede{font-size:clamp(15px,2.35vmin,27px);line-height:1.5;font-weight:400}
+.dark .lede{color:#e5cacd}
+.paper .lede{color:var(--inkp-2)}
+.muted{color:var(--steel)}
+.paper .muted{color:var(--inkp-2)}
+.gold{color:var(--gold)}
+.dark .gold{color:var(--gold-bright)}
+.serif{font-family:var(--serif)}
+
+/* utility */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.4vmin,64px);align-items:center}
+.stack-g{display:flex;flex-direction:column}
+.rule{height:1px;background:var(--paper-line)}
+.dark .rule{background:var(--navy-3)}
+
+/* ============================================================= CHROME */
+.chrome{position:fixed;z-index:40;pointer-events:none}
+#progress{top:0;left:0;height:3px;width:100%;background:transparent}
+#progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+#counter{
+  right:clamp(16px,3vmin,40px);bottom:clamp(14px,2.6vmin,34px);
+  font-family:var(--serif);font-size:clamp(13px,1.9vmin,20px);letter-spacing:.04em;
+  color:rgba(255,255,255,.66);font-variant-numeric:tabular-nums;
+}
+#counter b{color:#fff;font-weight:600}
+.slide.paper ~ #counter{}
+#brandmark{
+  left:clamp(16px,3vmin,40px);bottom:clamp(14px,2.4vmin,32px);
+  display:flex;align-items:center;gap:9px;opacity:.62;
+  font-size:clamp(9px,1.25vmin,12px);letter-spacing:.26em;text-transform:uppercase;font-weight:700;
+}
+#brandmark img{height:clamp(11px,1.5vmin,15px);width:auto;display:block}
+#nav{right:clamp(16px,3vmin,40px);top:clamp(14px,2.6vmin,30px);display:flex;gap:10px;pointer-events:auto}
+.navbtn{
+  -webkit-appearance:none;appearance:none;border:0;cursor:pointer;
+  width:clamp(34px,4.6vmin,42px);height:clamp(34px,4.6vmin,42px);border-radius:50%;
+  background:rgba(255,255,255,.08);backdrop-filter:blur(6px);
+  color:#fff;display:grid;place-items:center;transition:background .2s,transform .2s,opacity .2s;
+}
+.navbtn:hover{background:rgba(255,255,255,.18)}
+.navbtn:active{transform:scale(.93)}
+.navbtn svg{width:46%;height:46%;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.is-light-chrome .navbtn{background:rgba(11,38,71,.07);color:var(--inkp)}
+.is-light-chrome .navbtn:hover{background:rgba(11,38,71,.15)}
+.is-light-chrome #counter{color:rgba(12,35,66,.6)}
+.is-light-chrome #counter b{color:var(--inkp)}
+.is-light-chrome #brandmark{color:var(--inkp);opacity:.55}
+.arrowzone{position:fixed;top:0;bottom:0;width:13%;z-index:30;cursor:pointer;display:flex;align-items:center;opacity:0;transition:opacity .25s}
+.arrowzone:hover{opacity:1}
+.arrowzone.left{left:0;justify-content:flex-start;padding-left:18px}
+.arrowzone.right{right:0;justify-content:flex-end;padding-right:18px}
+.arrowzone svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;color:rgba(255,255,255,.55)}
+.is-light-chrome .arrowzone svg{color:rgba(12,35,66,.45)}
+#hint{
+  position:fixed;left:50%;bottom:clamp(14px,2.6vmin,34px);transform:translateX(-50%);
+  z-index:41;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);
+  display:flex;align-items:center;gap:8px;transition:opacity .6s;pointer-events:none;font-weight:600;
+}
+.is-light-chrome #hint{color:rgba(12,35,66,.42)}
+#hint kbd{font-family:var(--sans);border:1px solid currentColor;border-radius:4px;padding:1px 6px;font-size:10px;opacity:.8}
+@media (max-width:640px){#hint{display:none}.arrowzone{display:none}}
+
+/* entrance: whole-slide fade only (set above). Children stay visible by default
+   so content always renders even if animations are throttled. */
+
+/* ============================================================= REUSABLE BITS */
+.badge{
+  display:inline-flex;align-items:center;gap:.55em;font-size:clamp(10px,1.4vmin,13px);white-space:nowrap;
+  font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.42em .8em;border-radius:100px;
+}
+.badge.live{background:rgba(63,176,122,.14);color:#7ee0ad;border:1px solid rgba(63,176,122,.32)}
+.paper .badge.live{background:rgba(140,45,55,.1);color:#1f7a4f;border-color:rgba(140,45,55,.25)}
+.badge.live .dot{width:.6em;height:.6em;border-radius:50%;background:#3FB07A;box-shadow:0 0 0 0 rgba(63,176,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,176,122,.55)}70%{box-shadow:0 0 0 7px rgba(63,176,122,0)}100%{box-shadow:0 0 0 0 rgba(63,176,122,0)}}
+.badge.vision{border:1px solid var(--gold);color:var(--gold);background:var(--gold-soft)}
+.dark .badge.vision{color:var(--gold-bright)}
+.badge.phase{background:rgba(202,121,74,.14);color:var(--gold);border:1px solid rgba(202,121,74,.4)}
+.dark .badge.phase{color:var(--gold-bright)}
+
+.ico{display:inline-grid;place-items:center}
+.ico svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* number chips */
+.numchip{font-family:var(--serif);font-weight:600;color:var(--gold)}
+.dark .numchip{color:var(--gold-bright)}
+
+/* ============================================================= S1 COVER */
+.cover{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6vmin,30px)}
+.seal{
+  width:clamp(96px,17vmin,190px);height:auto;display:block;
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));
+}
+.cover .t-hero{max-width:14ch}
+.cover .kicker{font-size:clamp(13px,2vmin,23px);color:#e5cacd}
+.cover-foot{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8vmin,20px);margin-top:clamp(10px,2vmin,22px)}
+.cover-foot .line{width:clamp(70px,9vmin,110px);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.9}
+.sig{display:flex;align-items:center;gap:11px;color:var(--steel);font-size:clamp(10px,1.4vmin,13px);letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.sig img{height:clamp(13px,1.7vmin,17px);width:auto}
+.gestion{font-size:clamp(10px,1.35vmin,13px);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;white-space:nowrap}
+.slogan{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);font-size:clamp(13px,1.9vmin,20px);letter-spacing:.01em}
+.dark .slogan{color:var(--gold-bright)}
+
+/* ============================================================= S2 KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--paper-line);border:1px solid var(--paper-line);border-radius:14px;overflow:hidden;margin-top:clamp(20px,3vmin,40px)}
+.kpi{background:var(--paper-2);padding:clamp(16px,2.6vmin,30px);display:flex;flex-direction:column;gap:.25em}
+.kpi .n{font-family:var(--serif);font-weight:600;font-size:clamp(26px,5vmin,56px);line-height:1;color:var(--inkp)}
+.kpi .n small{font-size:.5em;color:var(--gold);font-weight:700;letter-spacing:.02em}
+.kpi .l{font-size:clamp(11px,1.55vmin,15px);color:var(--inkp-2);line-height:1.3}
+.pilat-meta{display:flex;flex-wrap:wrap;gap:clamp(10px,2vmin,22px);margin-top:clamp(16px,2.4vmin,26px);font-size:clamp(11px,1.5vmin,15px);color:var(--inkp-2)}
+.pilat-meta span{display:inline-flex;align-items:center;gap:.5em}
+.pilat-meta .ico{color:var(--gold)}
+
+/* ============================================================= S3 TENSION */
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vmin,34px);margin-top:clamp(20px,3vmin,38px)}
+.panel{border-radius:16px;padding:clamp(18px,2.8vmin,32px);border:1px solid var(--navy-3)}
+.panel.have{background:linear-gradient(180deg,rgba(63,176,122,.06),rgba(63,176,122,.01));border-color:rgba(63,176,122,.28)}
+.panel.gap{background:linear-gradient(180deg,rgba(202,121,74,.07),rgba(202,121,74,.01));border-color:rgba(202,121,74,.3)}
+.panel h3{font-family:var(--sans);font-size:clamp(11px,1.5vmin,14px);letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:.9em}
+.panel.have h3{color:#7ee0ad}
+.panel.gap h3{color:var(--gold-bright)}
+.panel ul{list-style:none;display:flex;flex-direction:column;gap:.7em}
+.panel li{display:flex;gap:.7em;align-items:flex-start;font-size:clamp(13px,1.85vmin,19px);line-height:1.35;color:#ebdddb}
+.panel li .ico{flex:0 0 auto;margin-top:.15em}
+.panel.have li .ico{color:#3FB07A}
+.panel.gap li .ico{color:var(--gold)}
+.kick{margin-top:clamp(18px,2.6vmin,30px);font-family:var(--serif);font-size:clamp(16px,2.5vmin,28px);color:#fff;line-height:1.3}
+.kick b{color:var(--gold-bright);font-weight:600}
+
+/* ============================================================= S4 BIG STATEMENT */
+.statement{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(22px,4vmin,52px)}
+.statement .t-xl{max-width:18ch}
+.statement .word{color:var(--gold)}
+.three-eje{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vmin,18px)}
+.eje-pill{display:flex;align-items:center;gap:.7em;border:1px solid var(--paper-line);border-radius:100px;padding:.6em 1.2em;font-size:clamp(11px,1.6vmin,16px);font-weight:600;color:var(--inkp)}
+.eje-pill .num{font-family:var(--serif);color:var(--gold);font-weight:700}
+
+/* ============================================================= EJE LAYOUT */
+.eje-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:.8em}
+.eje-num{font-family:var(--serif);font-size:clamp(13px,1.9vmin,18px);font-weight:700;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
+.dark .eje-num{color:var(--gold-bright)}
+.feature-list{display:flex;flex-direction:column;gap:clamp(12px,1.8vmin,20px);margin-top:clamp(16px,2.4vmin,28px)}
+.feature{display:flex;gap:14px;align-items:flex-start}
+.feature .ico{flex:0 0 auto;width:clamp(34px,4.6vmin,46px);height:clamp(34px,4.6vmin,46px);border-radius:11px;background:var(--gold-soft);color:var(--gold)}
+.dark .feature .ico{color:var(--gold-bright)}
+.feature .ico svg{width:50%;height:50%}
+.feature h4{font-size:clamp(14px,1.95vmin,20px);font-weight:700;margin-bottom:.15em}
+.feature p{font-size:clamp(12px,1.7vmin,17px);line-height:1.4}
+.paper .feature p{color:var(--inkp-2)}
+.dark .feature p{color:#e5cacd}
+
+/* ============================================================= MOCK: device frame */
+.device{
+  width:100%;max-width:330px;margin:0 auto;border-radius:34px;background:#081511;
+  border:1px solid rgba(255,255,255,.1);padding:11px;
+  box-shadow:0 30px 70px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+.device .scr{border-radius:24px;overflow:hidden;background:#0E1726;aspect-ratio:9/16.4;display:flex;flex-direction:column}
+.notch{height:22px;display:flex;align-items:center;justify-content:center}
+.notch::after{content:"";width:46%;height:7px;border-radius:8px;background:#000}
+/* chat mock */
+.chat{flex:1;background:linear-gradient(180deg,#1c0a0c,#160809);display:flex;flex-direction:column}
+.chat-top{display:flex;align-items:center;gap:9px;padding:10px 13px;background:#330e12;border-bottom:1px solid rgba(255,255,255,.06)}
+.chat-top .av{width:30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#230609;font-weight:800;font-size:13px;font-family:var(--serif)}
+.chat-top .nm{font-size:12.5px;font-weight:700;color:#fff;line-height:1.1}
+.chat-top .st{font-size:9.5px;color:#7ee0ad;display:flex;align-items:center;gap:4px}
+.chat-top .st .d{width:5px;height:5px;border-radius:50%;background:#3FB07A}
+.chat-body{flex:1;padding:13px;display:flex;flex-direction:column;gap:9px;justify-content:flex-end}
+.bub{max-width:82%;padding:8px 11px;border-radius:13px;font-size:11.5px;line-height:1.32}
+.bub.in{align-self:flex-start;background:#301417;border-bottom-left-radius:4px;color:#D6E2F2}
+.bub.out{align-self:flex-end;background:#6f1f27;color:#f2e9e8;border-bottom-right-radius:4px}
+.bub .ph{height:64px;border-radius:8px;margin-bottom:6px;background:
+  linear-gradient(135deg,#26405f,#16263f);
+  display:flex;align-items:center;justify-content:center;color:#984b53}
+.bub .meta{font-size:9px;opacity:.7;margin-top:3px;display:flex;align-items:center;gap:4px}
+.bub.ticket{background:#102a49;border:1px solid rgba(202,121,74,.4);color:#f0e6cf;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.ticket b{color:var(--gold-bright)}
+.chat-input{padding:8px 11px;background:#330e12;display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.06)}
+.chat-input .f{flex:1;height:28px;border-radius:100px;background:#24080b;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;padding:0 12px;font-size:10.5px;color:#ac575f}
+.chat-input .snd{width:28px;height:28px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.chat-input .snd svg{width:14px;height:14px;stroke:#230609;stroke-width:2.4;fill:none}
+
+/* ============================================================= MOCK: dashboard */
+.dash{border-radius:18px;overflow:hidden;border:1px solid var(--navy-3);background:#26070a;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.dash-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#330b0f;border-bottom:1px solid var(--navy-3)}
+.dash-top .ttl{display:flex;align-items:center;gap:9px;font-weight:700;font-size:clamp(11px,1.5vmin,14px);color:#fff}
+.dash-top .ttl .ico{color:var(--gold-bright)}
+.dash-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1px;background:var(--navy-3)}
+.dash-map{background:#2c0a0d;position:relative;min-height:clamp(150px,24vmin,250px);overflow:hidden}
+.dash-side{background:#26070a;display:flex;flex-direction:column}
+.kcards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--navy-3)}
+.kcard{background:#300b0f;padding:clamp(9px,1.6vmin,15px)}
+.kcard .v{font-family:var(--serif);font-weight:600;font-size:clamp(18px,3vmin,30px);line-height:1;color:#fff}
+.kcard .v.live{color:var(--gold-bright)}
+.kcard .k{font-size:clamp(8px,1.15vmin,11px);color:var(--steel);text-transform:uppercase;letter-spacing:.08em;margin-top:.3em}
+.feed{padding:clamp(9px,1.6vmin,14px);display:flex;flex-direction:column;gap:clamp(8px,1.5vmin,13px);flex:1}
+.feed .ev{display:flex;gap:9px;align-items:flex-start;font-size:clamp(9px,1.2vmin,11.5px);color:#e5cacd;line-height:1.3}
+.feed .ev > div{min-width:0}
+.feed .ev .pin{width:8px;height:8px;border-radius:50%;margin-top:4px;flex:0 0 auto}
+.feed .ev b{color:#fff;font-weight:600}
+.feed .ev .tm{color:var(--steel);font-size:.85em}
+/* map pins */
+.mappin{position:absolute;width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #230609}
+.mappin::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#230609;transform:rotate(45deg)}
+.heat{position:absolute;border-radius:50%;filter:blur(13px);opacity:.55}
+.maproad{position:absolute;background:rgba(143,167,196,.18)}
+.newpin{animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{0%{transform:rotate(-45deg) translateY(-18px) scale(.4);opacity:0}100%{transform:rotate(-45deg) translateY(0) scale(1);opacity:1}}
+
+/* ============================================================= MOCK: obras vitrina */
+.obras{border-radius:18px;overflow:hidden;border:1px solid var(--paper-line);background:#fff;box-shadow:0 26px 60px rgba(11,38,71,.16)}
+.obras-top{padding:12px 16px;background:var(--paper-2);border-bottom:1px solid var(--paper-line);display:flex;align-items:center;justify-content:space-between}
+.obras-top .ttl{font-weight:700;font-size:clamp(11px,1.5vmin,14px);color:var(--inkp);display:flex;align-items:center;gap:8px}
+.obras-top .ttl .ico{color:var(--gold)}
+.obras-list{display:flex;flex-direction:column}
+.obra{padding:clamp(11px,1.9vmin,18px) 16px;border-bottom:1px solid var(--paper-line-2);display:flex;flex-direction:column;gap:7px}
+.obra:last-child{border-bottom:0}
+.obra-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.obra .nm{font-weight:700;font-size:clamp(11.5px,1.6vmin,15px);color:var(--inkp)}
+.obra .zone{font-size:clamp(9.5px,1.3vmin,12px);color:var(--inkp-2)}
+.obra .pct{font-family:var(--serif);font-weight:600;font-size:clamp(13px,1.8vmin,18px);color:var(--gold)}
+.bar{height:6px;border-radius:100px;background:var(--paper-line);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,var(--gold),var(--gold-bright))}
+.obra .st{font-size:clamp(9px,1.2vmin,11px);font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.2em .6em;border-radius:100px}
+.st.done{background:rgba(140,45,55,.12);color:#1f7a4f}
+.st.run{background:rgba(202,121,74,.16);color:#9a4c1f}
+
+/* ============================================================= S8 DEMO / QR */
+.demo-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4.5vmin,68px);align-items:center}
+.flow{display:flex;flex-direction:column;gap:clamp(12px,2vmin,20px)}
+.flow-step{display:flex;gap:14px;align-items:center}
+.flow-step .n{flex:0 0 auto;width:clamp(34px,4.4vmin,46px);height:clamp(34px,4.4vmin,46px);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:clamp(15px,2.2vmin,22px);background:var(--gold-soft);color:var(--gold-bright);border:1px solid rgba(202,121,74,.4)}
+.flow-step .tx h4{font-size:clamp(14px,2vmin,21px);font-weight:700}
+.flow-step .tx p{font-size:clamp(12px,1.6vmin,16px);color:#e5cacd;line-height:1.35}
+.flow-conn{width:2px;height:clamp(14px,2.2vmin,26px);background:linear-gradient(var(--gold),transparent);margin-left:clamp(17px,2.2vmin,23px)}
+.qr-card{background:#fff;border-radius:22px;padding:clamp(20px,2.8vmin,32px);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;gap:14px}
+.qr-card .qlabel{font-size:clamp(10px,1.4vmin,13px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a4c1f}
+.qr-card canvas,.qr-card img{width:clamp(150px,22vmin,220px);height:clamp(150px,22vmin,220px);image-rendering:pixelated;border-radius:8px}
+.qr-card .url{font-family:var(--serif);font-weight:600;font-size:clamp(15px,2.1vmin,23px);color:var(--inkp);letter-spacing:.01em}
+.qr-card .sub{font-size:clamp(11px,1.5vmin,14px);color:var(--inkp-2)}
+.qr-card .live-row{display:flex;align-items:center;gap:7px;font-size:clamp(10px,1.35vmin,13px);font-weight:700;color:#1f7a4f}
+
+/* ============================================================= S9 FASE 2 FLOW */
+.f2flow{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vmin,14px);margin-top:clamp(20px,3vmin,38px)}
+.f2{background:var(--paper-2);border:1px solid var(--paper-line);border-radius:14px;padding:clamp(14px,2.2vmin,24px);position:relative;display:flex;flex-direction:column;gap:.5em}
+.f2 .ico{width:clamp(30px,3.8vmin,40px);height:clamp(30px,3.8vmin,40px);border-radius:10px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin-bottom:.3em}
+.f2 .ico svg{width:52%;height:52%}
+.f2 h4{font-size:clamp(12px,1.7vmin,17px);font-weight:700;color:var(--inkp)}
+.f2 p{font-size:clamp(10.5px,1.4vmin,13.5px);color:var(--inkp-2);line-height:1.35}
+.f2 .ar{position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;color:var(--gold);background:var(--paper);border-radius:50%}
+.f2:last-child .ar{display:none}
+
+/* ============================================================= S10 EVIDENCE */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vmin,26px);margin-top:clamp(18px,2.6vmin,32px)}
+.case{background:#fff;border:1px solid var(--paper-line);border-radius:16px;padding:clamp(16px,2.4vmin,26px);display:flex;flex-direction:column;gap:.7em}
+.case .tag{font-size:clamp(9.5px,1.3vmin,12px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9a4c1f}
+.case h4{font-family:var(--serif);font-size:clamp(15px,2.2vmin,23px);font-weight:600;color:var(--inkp);line-height:1.12}
+.case p{font-size:clamp(11px,1.55vmin,14.5px);color:var(--inkp-2);line-height:1.4}
+.case .arrow-line{display:flex;gap:.6em;align-items:flex-start;font-size:clamp(11px,1.55vmin,14.5px);color:var(--inkp);padding-top:.6em;border-top:1px solid var(--paper-line-2);margin-top:auto}
+.case .arrow-line .ico{color:var(--gold);flex:0 0 auto;margin-top:.1em}
+.case .arrow-line b{font-weight:700}
+.seals{display:flex;align-items:center;gap:clamp(12px,2vmin,26px);flex-wrap:wrap;margin-top:clamp(16px,2.4vmin,26px)}
+.seals .lbl{font-size:clamp(10px,1.35vmin,13px);color:var(--inkp-2);letter-spacing:.04em}
+.seal-chip{font-family:var(--serif);font-weight:700;font-size:clamp(13px,1.9vmin,19px);color:var(--inkp);letter-spacing:.02em}
+.seals .sep{width:1px;height:1.1em;background:var(--paper-line)}
+.honest{margin-top:clamp(12px,1.8vmin,20px);font-size:clamp(12px,1.65vmin,16px);color:var(--inkp-2);font-style:italic}
+.honest b{color:var(--inkp);font-style:normal;font-weight:700}
+
+/* ============================================================= S11 PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vmin,18px);margin-top:clamp(20px,3vmin,40px)}
+.pillar{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid var(--navy-3);border-radius:15px;padding:clamp(14px,2.2vmin,24px);display:flex;flex-direction:column;gap:.55em}
+.pillar .ico{width:clamp(36px,4.6vmin,48px);height:clamp(36px,4.6vmin,48px);border-radius:12px;background:var(--gold-soft);color:var(--gold-bright);display:grid;place-items:center;margin-bottom:.2em}
+.pillar .ico svg{width:50%;height:50%}
+.pillar h4{font-size:clamp(13px,1.75vmin,17px);font-weight:700;color:#fff;line-height:1.12}
+.pillar p{font-size:clamp(10.5px,1.4vmin,13.5px);color:#e5cacd;line-height:1.38}
+.pillar .ex{font-size:clamp(9.5px,1.25vmin,12px);color:var(--steel);margin-top:auto;padding-top:.5em;border-top:1px solid var(--navy-3)}
+.pillar .ex b{color:var(--gold-bright)}
+
+/* ============================================================= S12 PILOT */
+.pilot-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(26px,4vmin,60px);align-items:center}
+.pilot-points{display:flex;flex-direction:column;gap:clamp(12px,1.9vmin,22px);margin-top:clamp(18px,2.8vmin,34px)}
+.pp{display:flex;gap:14px;align-items:flex-start}
+.pp .ico{flex:0 0 auto;width:clamp(36px,4.6vmin,48px);height:clamp(36px,4.6vmin,48px);border-radius:12px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center}
+.pp .ico svg{width:48%;height:48%}
+.pp h4{font-size:clamp(14px,1.95vmin,20px);font-weight:700;color:var(--inkp)}
+.pp p{font-size:clamp(12px,1.65vmin,16px);color:var(--inkp-2);line-height:1.38}
+.timeline{background:var(--paper-2);border:1px solid var(--paper-line);border-radius:18px;padding:clamp(18px,2.8vmin,32px)}
+.timeline h4{font-size:clamp(11px,1.5vmin,14px);letter-spacing:.14em;text-transform:uppercase;color:#9a4c1f;font-weight:700;margin-bottom:1.1em}
+.tl{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:14px;position:relative;padding-bottom:clamp(14px,2.2vmin,24px)}
+.tl-item:last-child{padding-bottom:0}
+.tl-item .wk{flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
+.tl-item .dot{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;z-index:2}
+.tl-item .vert{width:2px;flex:1;background:var(--paper-line);margin-top:2px}
+.tl-item:last-child .vert{display:none}
+.tl-item .tx h5{font-size:clamp(12.5px,1.7vmin,16px);font-weight:700;color:var(--inkp)}
+.tl-item .tx p{font-size:clamp(11px,1.5vmin,14px);color:var(--inkp-2);line-height:1.35}
+.pilot-note{margin-top:clamp(14px,2vmin,22px);font-size:clamp(11.5px,1.55vmin,15px);color:var(--inkp-2)}
+.pilot-note b{color:var(--inkp)}
+
+/* ============================================================= S13 WHY NOXIS */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vmin,60px);align-items:center}
+.why-points{display:flex;flex-direction:column;gap:clamp(14px,2.2vmin,26px);margin-top:clamp(18px,2.8vmin,34px)}
+.why{display:flex;gap:14px;align-items:flex-start}
+.why .ico{flex:0 0 auto;color:var(--gold-bright);margin-top:.1em}
+.why h4{font-size:clamp(14px,1.95vmin,20px);font-weight:700;color:#fff;margin-bottom:.12em}
+.why p{font-size:clamp(12px,1.65vmin,16.5px);color:#e5cacd;line-height:1.4}
+.noxis-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;border:1px solid var(--navy-3);border-radius:20px;padding:clamp(26px,4vmin,52px);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.noxis-card img{height:clamp(34px,5vmin,60px);width:auto}
+.noxis-card .q{font-family:var(--serif);font-size:clamp(16px,2.5vmin,28px);color:#fff;line-height:1.22;max-width:17ch;font-weight:500}
+.noxis-card .q b{color:var(--gold-bright)}
+.noxis-card .by{font-size:clamp(10px,1.35vmin,13px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright);font-weight:700}
+.noxis-sig{display:flex;align-items:center;gap:10px;margin-top:clamp(8px,1.4vmin,16px);padding-top:clamp(12px,1.8vmin,20px);border-top:1px solid var(--navy-3)}
+.noxis-sig img{height:clamp(16px,2.2vmin,22px);width:auto}
+.noxis-sig span{font-size:clamp(9.5px,1.25vmin,12.5px);color:var(--steel);letter-spacing:.04em;text-align:left}
+
+/* ============================================================= S14 NEXT STEP */
+.ask-list{display:flex;flex-direction:column;gap:clamp(12px,1.9vmin,22px);margin-top:clamp(20px,3vmin,36px)}
+.ask{display:flex;gap:16px;align-items:flex-start;padding:clamp(13px,2vmin,22px) clamp(14px,2.2vmin,26px);border:1px solid var(--navy-3);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+.ask .n{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(20px,3vmin,34px);color:var(--gold-bright);line-height:1;width:1.4em;text-align:center}
+.ask h4{font-size:clamp(14px,2vmin,21px);font-weight:700;color:#fff;margin-bottom:.1em}
+.ask p{font-size:clamp(11.5px,1.55vmin,15px);color:#e5cacd;line-height:1.35}
+.close-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3.4vmin,44px);padding-top:clamp(18px,2.6vmin,28px);border-top:1px solid var(--navy-3)}
+.close-bar .big{font-family:var(--serif);font-size:clamp(18px,2.8vmin,32px);font-weight:600;color:#fff}
+.close-bar .big b{color:var(--gold-bright)}
+.contact{display:flex;align-items:center;gap:16px}
+.contact .qr-mini{background:#fff;border-radius:10px;padding:7px}
+.contact .qr-mini canvas,.contact .qr-mini img{width:clamp(58px,8vmin,84px);height:clamp(58px,8vmin,84px);image-rendering:pixelated;display:block}
+.contact .ct{font-size:clamp(11px,1.5vmin,15px);color:var(--steel);line-height:1.5}
+.contact .ct b{color:#fff;display:block;font-size:clamp(13px,1.8vmin,18px);font-family:var(--serif)}
+.contact .ct a{color:var(--gold-bright);text-decoration:none}
+
+/* ============================================================= V2 ADDITIONS */
+/* tension problem cards */
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.2vmin,24px);margin-top:clamp(18px,2.8vmin,34px)}
+.prob{border:1px solid var(--navy-3);border-radius:14px;padding:clamp(15px,2.3vmin,26px);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));display:flex;gap:14px;align-items:flex-start}
+.prob .ico{flex:0 0 auto;width:clamp(34px,4.4vmin,46px);height:clamp(34px,4.4vmin,46px);border-radius:11px;background:var(--gold-soft);color:var(--gold-bright);display:grid;place-items:center}
+.prob .ico svg{width:50%;height:50%}
+.prob h4{font-size:clamp(13.5px,1.85vmin,19px);font-weight:700;color:#fff;margin-bottom:.18em;line-height:1.12}
+.prob p{font-size:clamp(11.5px,1.55vmin,15px);color:#e5cacd;line-height:1.38}
+
+/* dashboard intelligence recommendation strip */
+.dash-reco{display:flex;gap:11px;align-items:center;padding:clamp(10px,1.7vmin,15px) 16px;background:linear-gradient(90deg,rgba(202,121,74,.18),rgba(202,121,74,.05));border-top:1px solid rgba(202,121,74,.35)}
+.dash-reco .ico{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:rgba(202,121,74,.2);color:var(--gold-bright);display:grid;place-items:center}
+.dash-reco .ico svg{width:54%;height:54%}
+.dash-reco .rx{min-width:0}
+.dash-reco .lab{font-size:clamp(8px,1.05vmin,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);font-weight:700}
+.dash-reco .txt{font-size:clamp(10px,1.4vmin,13.5px);color:#fff;font-weight:600;line-height:1.25}
+.dash-reco .txt b{color:var(--gold-bright)}
+
+/* catastro anchor phrase */
+.anchor{margin-top:clamp(16px,2.4vmin,28px);border-left:3px solid var(--gold);background:linear-gradient(90deg,var(--gold-soft),rgba(202,121,74,.02));border-radius:0 14px 14px 0;padding:clamp(15px,2.4vmin,26px) clamp(18px,2.8vmin,32px)}
+.anchor .ph{font-family:var(--serif);font-weight:600;font-size:clamp(18px,3vmin,38px);line-height:1.08;color:var(--inkp);letter-spacing:-.01em}
+.anchor .ph b{color:#9a4c1f}
+.dark .anchor .ph{color:#fff}
+.dark .anchor .ph b{color:var(--gold-bright)}
+/* catastro cycle */
+.cycle{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vmin,14px);margin-top:clamp(16px,2.6vmin,30px)}
+.cyc{position:relative;background:var(--paper-2);border:1px solid var(--paper-line);border-radius:14px;padding:clamp(14px,2.2vmin,24px);display:flex;flex-direction:column;gap:.45em}
+.cyc .ico{width:clamp(32px,4vmin,42px);height:clamp(32px,4vmin,42px);border-radius:10px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin-bottom:.25em}
+.cyc .ico svg{width:52%;height:52%}
+.cyc .step{font-size:clamp(9px,1.2vmin,11px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9a4c1f}
+.cyc h4{font-size:clamp(12.5px,1.7vmin,17px);font-weight:700;color:var(--inkp);line-height:1.14}
+.cyc p{font-size:clamp(10.5px,1.4vmin,13.5px);color:var(--inkp-2);line-height:1.36}
+.cyc .ar{position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;color:var(--gold);background:var(--paper);border-radius:50%}
+.cyc:last-child .ar{display:none}
+.cycle-loop{display:flex;align-items:center;gap:.6em;justify-content:center;margin-top:clamp(12px,1.8vmin,18px);font-size:clamp(11px,1.55vmin,15px);color:var(--inkp-2)}
+.cycle-loop .ico{color:var(--gold)}
+.cycle-loop b{color:var(--inkp);font-weight:700}
+.catastro-back{margin-top:clamp(12px,1.8vmin,20px);display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vmin,16px) clamp(14px,2.4vmin,26px);align-items:center;font-size:clamp(10.5px,1.4vmin,13.5px);color:var(--inkp-2)}
+.catastro-back .it{display:inline-flex;align-items:center;gap:.5em}
+.catastro-back .it .ico{color:var(--gold)}
+.catastro-back .it b{color:var(--inkp)}
+
+/* roadmap */
+.rm-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vmin,56px);align-items:center}
+.st.soon{background:rgba(202,121,74,.16);color:#9a4c1f}
+.st.active{background:rgba(140,45,55,.14);color:#1f7a4f}
+.rm-phase{font-size:clamp(10px,1.35vmin,13px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a4c1f;padding:clamp(10px,1.7vmin,16px) 16px;background:var(--paper-2);border-bottom:1px solid var(--paper-line)}
+.rm-mod{padding:clamp(11px,1.8vmin,17px) 16px;border-bottom:1px solid var(--paper-line-2);display:flex;align-items:center;gap:12px}
+.rm-mod:last-child{border-bottom:0}
+.rm-mod .ico{flex:0 0 auto;width:clamp(30px,3.8vmin,40px);height:clamp(30px,3.8vmin,40px);border-radius:10px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center}
+.rm-mod .ico svg{width:50%;height:50%}
+.rm-mod .mx{flex:1;min-width:0}
+.rm-mod .nm{font-weight:700;font-size:clamp(12px,1.65vmin,16px);color:var(--inkp);line-height:1.15}
+.rm-mod .ds{font-size:clamp(10px,1.35vmin,13px);color:var(--inkp-2);line-height:1.3}
+
+/* ============================================================= RESPONSIVE / PORTRAIT */
+@media (max-width:880px), (orientation:portrait){
+  .cols,.demo-wrap,.pilot-grid,.why-grid,.rm-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .contrast,.probs{grid-template-columns:1fr}
+  .f2flow,.cycle{grid-template-columns:1fr}
+  .f2 .ar,.cyc .ar{display:none}
+  .cases{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .demo-wrap{gap:clamp(20px,4vmin,40px)}
+}
+@media (orientation:portrait){
+  .slide{padding:clamp(26px,7vw,52px) clamp(20px,6vw,40px);align-items:flex-start}
+  .inner{margin:0 auto}
+  .cover,.statement{justify-content:center;min-height:100%}
+  .slide{align-items:center}
+  .device{max-width:280px}
+}
+@media (orientation:portrait) and (max-height:740px){
+  .pillars{grid-template-columns:1fr 1fr}
+}
+/* very small phones: shrink 5-up pillars */
+@media (max-width:560px){
+  .pillars{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ================= 1 · PORTADA ================= -->
+  <section class="slide dark is-active" data-theme="dark" data-screen-label="01 Portada">
+    <div class="inner cover">
+      <img class="seal anim" style="--d:0" src="uploads/escudo.png" alt="Escudo del Gobierno Autónomo Municipal de San José de Chiquitos" />
+      <div class="eyebrow nolead anim" style="--d:80;justify-content:center;letter-spacing:.2em;text-align:center;white-space:normal">Gobierno Autónomo Municipal de San José de Chiquitos &nbsp;·&nbsp; Santa Cruz, Bolivia</div>
+      <h1 class="t-hero anim" style="--d:160">San José, la <span class="gold">Alcaldía Inteligente</span></h1>
+      <p class="kicker anim" style="--d:260">Propuesta para el Alcalde <b>Diego Caballero</b></p>
+      <p class="slogan anim" style="--d:320">“La gestión es de todos.”</p>
+      <div class="cover-foot anim" style="--d:360">
+        <span class="gestion">Gestión 2026 – 2031</span>
+        <span class="line"></span>
+        <span class="sig">Iniciativa técnica de <img src="uploads/noxis-logo-blanco.png" alt="Noxis AI" /> Noxis&nbsp;AI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · SAN JOSÉ CRECE ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="02 San José crece">
+    <div class="inner">
+      <div class="eyebrow anim">El punto de partida</div>
+      <h2 class="t-xl anim" style="--d:90;margin-top:.35em;max-width:18ch">San José crece como destino. Y su gente necesita más servicios, más cerca</h2>
+      <p class="lede anim" style="--d:180;margin-top:.7em;max-width:60ch">Capital de la provincia Chiquitos, guarda la <b>única misión jesuítica de la Chiquitania construida en piedra</b>, Patrimonio de la Humanidad de la UNESCO. El <b>Festival Internacional de Música Barroca</b> y el turismo cultural traen cada vez más visitantes, y el municipio es <b>nodo del corredor ferroviario bioceánico hacia Brasil</b>. <b style="color:var(--inkp)">Más visitantes y más actividad son más trámites, más salud y más reclamos que atender.</b></p>
+      <div class="kpis anim" style="--d:280">
+        <div class="kpi"><div class="n">~41.000</div><div class="l">Habitantes (Censo 2024)</div></div>
+        <div class="kpi"><div class="n">22 <small>+ 26</small></div><div class="l">Barrios urbanos + comunidades rurales</div></div>
+        <div class="kpi"><div class="n">22.000<small> km²</small></div><div class="l">Superficie del municipio</div></div>
+        <div class="kpi"><div class="n">1990</div><div class="l">Patrimonio UNESCO</div></div>
+      </div>
+      <div class="pilat-meta anim" style="--d:340;margin-top:clamp(22px,3.4vmin,42px)">
+        <span><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></span>Misión jesuítica UNESCO, única en piedra</span>
+        <span><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M2 16 22 6l-3 7-6 1-3 4z"/></svg></span>Festival de Música Barroca y turismo cultural</span>
+        <span><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 7v10"/></svg></span>Corredor ferroviario bioceánico a Brasil</span>
+        <span><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.8M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span>Agro-ganadería del bosque seco chiquitano</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 · LA TENSIÓN ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="03 La oportunidad">
+    <div class="inner">
+      <div class="eyebrow anim">La oportunidad</div>
+      <h2 class="t-lg anim" style="--d:90;margin-top:.35em;max-width:21ch">San José crece más rápido de lo que alcanza a atender</h2>
+      <div class="probs">
+        <div class="prob anim" style="--d:200">
+          <span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h2M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span>
+          <div><h4>Filas y trámites lentos</h4><p>Sacar una ficha o hacer un trámite cuesta filas y vueltas; muchos van de madrugada.</p></div>
+        </div>
+        <div class="prob anim" style="--d:270">
+          <span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span>
+          <div><h4>Reclamos dispersos</h4><p>Basura, alumbrado y calles llegan por mil canales y se pierden, sin un solo lugar para seguirlos.</p></div>
+        </div>
+        <div class="prob anim" style="--d:340">
+          <span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.8M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span>
+          <div><h4>La demanda sube</h4><p>Más vecinos cada año: los servicios no alcanzan a seguir el ritmo del crecimiento.</p></div>
+        </div>
+        <div class="prob anim" style="--d:410">
+          <span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l3-3 3 3 5-6"/></svg></span>
+          <div><h4>Se decide sin datos</h4><p>Sin información ordenada, los recursos —siempre limitados— se asignan por intuición.</p></div>
+        </div>
+      </div>
+      <p class="kick anim" style="--d:480">No es un reproche. Es la oportunidad de <b>poner todos los servicios en un lugar y gobernar con datos.</b></p>
+    </div>
+  </section>
+
+  <!-- ================= 4 · LA IDEA EN UNA FRASE ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="04 La idea">
+    <div class="inner statement">
+      <div class="eyebrow nolead anim" style="justify-content:center">La idea, en una frase</div>
+      <h2 class="t-xl anim" style="--d:120">Convertimos cada trámite, ficha y reclamo en <span class="word">datos</span>, <span class="word">mejores decisiones</span> y <span class="word">mejor servicio</span></h2>
+      <div class="three-eje anim" style="--d:260">
+        <span class="eje-pill"><span class="num">01</span> Un portal para el vecino</span>
+        <span class="eje-pill"><span class="num">02</span> Datos en vivo</span>
+        <span class="eje-pill"><span class="num">03</span> Mejores decisiones</span>
+      </div>
+      <p class="anim" style="--d:340;margin-top:clamp(16px,2.4vmin,28px);font-size:clamp(12px,1.65vmin,16px);color:var(--inkp-2);max-width:54ch">Lo que ya hacen las grandes ciudades, ahora en San José: <b style="color:var(--inkp)">todos los servicios en un solo lugar</b>, y datos para decidir.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5 · EL PORTAL CIUDADANO (HERO) ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="05 Portal Ciudadano">
+    <div class="inner cols">
+      <div>
+        <div class="eyebrow anim">La propuesta</div>
+        <h2 class="t-lg anim" style="--d:90;margin-top:.3em;max-width:15ch">El Portal Ciudadano de San José</h2>
+        <p class="lede anim" style="--d:170;margin-top:.6em;max-width:42ch">Una sola puerta para el vecino, por <b>WhatsApp y web</b>, sin apps que instalar. Y cada interacción genera datos para gobernar mejor.</p>
+        <div class="feature-list">
+          <div class="feature anim" style="--d:250">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h2M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span>
+            <div><h4>Trámites en línea</h4><p>Certificados, pagos y solicitudes sin venir a la alcaldía.</p></div>
+          </div>
+          <div class="feature anim" style="--d:300">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><path d="M12 6v6M9 9h6"/></svg></span>
+            <div><h4>Salud: ficha y citas</h4><p>Reserva en el hospital municipal y centros de salud, sin filas.</p></div>
+          </div>
+          <div class="feature anim" style="--d:350">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><h4>Reportes ciudadanos</h4><p>Basura, luz, calles: el vecino avisa con foto y ubicación.</p></div>
+          </div>
+          <div class="feature anim" style="--d:400">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M21 12a9 9 0 1 1-5-8"/></svg></span>
+            <div><h4>Encuestas de satisfacción</h4><p>Tras cada servicio, una encuesta corta que afina las decisiones.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="anim" style="--d:300">
+        <div class="device">
+          <div class="scr">
+            <div class="notch"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#1c0a0c,#160809);display:flex;flex-direction:column">
+              <div style="padding:14px 14px 6px">
+                <div style="font-family:var(--serif);font-weight:700;color:#fff;font-size:15px">Portal Ciudadano</div>
+                <div style="font-size:10px;color:#7ee0ad;display:flex;align-items:center;gap:5px"><span style="width:5px;height:5px;border-radius:50%;background:#3FB07A;display:inline-block"></span>Alcaldía de San José</div>
+              </div>
+              <div style="padding:6px 12px 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-content:start">
+                <div style="background:#301417;border-radius:12px;padding:11px 10px;display:flex;flex-direction:column;gap:7px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(202,121,74,.16);color:#e4a47f;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h6M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span style="font-size:11px;font-weight:700;color:#fff">Trámites</span></div>
+                <div style="background:#301417;border-radius:12px;padding:11px 10px;display:flex;flex-direction:column;gap:7px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(202,121,74,.16);color:#e4a47f;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/></svg></span><span style="font-size:11px;font-weight:700;color:#fff">Salud</span></div>
+                <div style="background:#301417;border-radius:12px;padding:11px 10px;display:flex;flex-direction:column;gap:7px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(202,121,74,.16);color:#e4a47f;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span style="font-size:11px;font-weight:700;color:#fff">Reportes</span></div>
+                <div style="background:#301417;border-radius:12px;padding:11px 10px;display:flex;flex-direction:column;gap:7px"><span style="width:26px;height:26px;border-radius:8px;background:rgba(202,121,74,.16);color:#e4a47f;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span style="font-size:11px;font-weight:700;color:#fff">Pagos</span></div>
+              </div>
+              <div style="padding:9px 12px;background:#330e12;border-top:1px solid rgba(255,255,255,.06);font-size:10px;color:#7ee0ad;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>Todo por WhatsApp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6 · SALUD POR WHATSAPP ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="06 Salud">
+    <div class="inner cols">
+      <div>
+        <div class="eje-head anim"><span class="badge phase">Servicio estrella</span></div>
+        <h2 class="t-lg anim" style="--d:90;max-width:15ch">La ficha del hospital, sin hacer cola</h2>
+        <p class="lede anim" style="--d:170;margin-top:.6em;max-width:42ch">El vecino reserva su ficha y su cita desde el celular: elige especialidad y horario, y recibe recordatorios.</p>
+        <div class="feature-list">
+          <div class="feature anim" style="--d:250">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h4>Sin cola de madrugada</h4><p>Se acaba el viaje de las 4 a.m. solo para conseguir una ficha.</p></div>
+          </div>
+          <div class="feature anim" style="--d:320">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M4 4h16v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></svg></span>
+            <div><h4>Especialidades y horarios</h4><p>Ve qué especialidad atiende y qué turnos hay libres.</p></div>
+          </div>
+          <div class="feature anim" style="--d:390">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+            <div><h4>Recordatorios automáticos</h4><p>Menos ausencias y una agenda mejor aprovechada.</p></div>
+          </div>
+        </div>
+        <p class="anim" style="--d:450;margin-top:clamp(14px,2vmin,22px);font-size:clamp(11px,1.5vmin,14.5px);color:var(--inkp-2);max-width:46ch"><b style="color:#9a4c1f">El Hospital Municipal Bernardino Gil Julio</b> —con sala de hemodiálisis desde 2015— y los centros de salud son <b style="color:var(--inkp)">municipales</b>: digitalizarlos es una decisión del Alcalde.</p>
+      </div>
+      <div class="anim" style="--d:300">
+        <div class="device">
+          <div class="scr">
+            <div class="notch"></div>
+            <div class="chat">
+              <div class="chat-top"><div class="av">+</div><div><div class="nm">Salud · San José</div><div class="st"><span class="d"></span>en línea</div></div></div>
+              <div class="chat-body">
+                <div class="bub out">Quiero una ficha para pediatría 👶<div class="meta">8:02</div></div>
+                <div class="bub in">Con gusto. Turnos libres en <b>Pediatría</b>:<br/>· Jue 12 · 08:30<br/>· Jue 12 · 10:00<br/>· Vie 13 · 09:15<div class="meta">8:02</div></div>
+                <div class="bub out">Jueves 08:30 🙌<div class="meta">8:03</div></div>
+                <div class="bub ticket">Ficha confirmada ✅ <b>#H-0457</b><br/>Pediatría · Jue 12, 08:30<br/>Hospital Municipal Bernardino Gil Julio · le recordaremos un día antes.</div>
+              </div>
+              <div class="chat-input"><div class="f">Escriba un mensaje…</div><div class="snd"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-7 16-2-7z"/></svg></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7 · REPORTES CIUDADANOS (FASE A) ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="07 Reportes">
+    <div class="inner cols">
+      <div>
+        <div class="eje-head anim">
+          <span class="eje-num">Fase A · Listo</span>
+          <span class="badge live"><span class="dot"></span>En vivo hoy</span>
+        </div>
+        <h2 class="t-lg anim" style="--d:90;max-width:16ch">Reportes ciudadanos: el vecino avisa, la ciudad responde</h2>
+        <p class="lede anim" style="--d:170;margin-top:.6em;max-width:42ch">El vecino reporta por WhatsApp con foto y ubicación (un bache, basura, alumbrado) y recibe un número de seguimiento al instante.</p>
+        <div class="feature-list">
+          <div class="feature anim" style="--d:250">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+            <div><h4>Por WhatsApp, sin apps que instalar</h4><p>El canal que el vecino ya usa todos los días.</p></div>
+          </div>
+          <div class="feature anim" style="--d:320">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M4 7h16v11H4zM4 7l8 6 8-6"/></svg></span>
+            <div><h4>Escala sin contratar más gente</h4><p>La IA atiende el 80% repetitivo; el equipo se enfoca en lo que importa.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="anim" style="--d:300">
+        <div class="device">
+          <div class="scr">
+            <div class="notch"></div>
+            <div class="chat">
+              <div class="chat-top"><div class="av">S</div><div><div class="nm">Alcaldía de San José</div><div class="st"><span class="d"></span>en línea</div></div></div>
+              <div class="chat-body">
+                <div class="bub out"><div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9ab3d6" stroke-width="1.6"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg></div>Hay un bache grande en Nuevo Amanecer 🚧<div class="meta">📍 Ubicación enviada · 9:14</div></div>
+                <div class="bub ticket">Reporte recibido ✅ <b>Ticket #SJ-2048</b><br/>Bache · Nuevo Amanecer · Lo verá el equipo de Obras.</div>
+                <div class="bub in">Gracias por avisar. Le escribiremos cuando esté resuelto. <div class="meta">9:14</div></div>
+              </div>
+              <div class="chat-input"><div class="f">Escriba un mensaje…</div><div class="snd"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-7 16-2-7z"/></svg></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8 · PANEL DEL ALCALDE + INTELIGENCIA ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="08 Panel del Alcalde">
+    <div class="inner cols">
+      <div>
+        <div class="eje-head anim">
+          <span class="eje-num">Fase A · Listo</span>
+          <span class="badge live"><span class="dot"></span>En vivo hoy</span>
+        </div>
+        <h2 class="t-lg anim" style="--d:90;max-width:16ch">Panel del Alcalde: dónde actuar primero</h2>
+        <p class="lede anim" style="--d:170;margin-top:.6em;max-width:42ch">Reúne <b>trámites, salud, reportes y encuestas</b> en un solo tablero, con una capa que <b>recomienda en qué zona y en qué problema priorizar</b> los recursos.</p>
+        <div class="feature-list">
+          <div class="feature anim" style="--d:250">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><h4>Mapa de zonas calientes</h4><p>Dónde se concentran los reclamos, en un vistazo.</p></div>
+          </div>
+          <div class="feature anim" style="--d:320">
+            <span class="ico"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+            <div><h4>Dónde actuar primero</h4><p>El sistema sugiere la zona y el problema a priorizar, con evidencia.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="anim" style="--d:300">
+        <div class="dash">
+          <div class="dash-top"><span class="ttl"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span>Panel del Alcalde</span><span class="badge live" style="font-size:9px"><span class="dot"></span>Vivo</span></div>
+          <div class="dash-grid">
+            <div class="dash-map" id="liveMap">
+              <div class="heat" style="width:90px;height:90px;background:#d8584a;left:18%;top:30%"></div>
+              <div class="heat" style="width:70px;height:70px;background:#e0a23c;left:52%;top:55%"></div>
+              <div class="maproad" style="left:0;top:42%;width:100%;height:3px"></div>
+              <div class="maproad" style="left:38%;top:0;width:3px;height:100%"></div>
+              <div class="maproad" style="left:0;top:70%;width:100%;height:2px;opacity:.6"></div>
+              <div class="mappin" style="left:22%;top:33%;background:#d8584a"></div>
+              <div class="mappin" style="left:30%;top:48%;background:#e0a23c"></div>
+              <div class="mappin" style="left:55%;top:58%;background:#e0a23c"></div>
+              <div class="mappin" style="left:66%;top:36%;background:#43C98A"></div>
+              <div class="mappin" style="left:46%;top:72%;background:#43C98A"></div>
+            </div>
+            <div class="dash-side">
+              <div class="kcards">
+                <div class="kcard"><div class="v live" id="cReport">128</div><div class="k">Reportes hoy</div></div>
+                <div class="kcard"><div class="v">94</div><div class="k">Resueltos</div></div>
+                <div class="kcard"><div class="v">34</div><div class="k">En curso</div></div>
+                <div class="kcard"><div class="v">2.4<small style="font-size:.5em">h</small></div><div class="k">Tiempo prom.</div></div>
+              </div>
+              <div class="feed">
+                <div class="ev"><span class="pin" style="background:#d8584a"></span><div><b>Bache</b> · Nuevo Amanecer <span class="tm">· ahora</span></div></div>
+                <div class="ev"><span class="pin" style="background:#e0a23c"></span><div><b>Alumbrado</b> · 15 de Agosto <span class="tm">· 2 min</span></div></div>
+                <div class="ev"><span class="pin" style="background:#43C98A"></span><div><b>Encuesta</b> · Pediatría <span class="tm">· 5★</span></div></div>
+                <div class="ev"><span class="pin" style="background:#43C98A"></span><div><b>Basura</b> · Mercado Municipal <span class="tm">· resuelto</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-reco">
+            <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
+            <div class="rx"><div class="lab">Recomendación de hoy</div><div class="txt">Priorizar <b>baches en Nuevo Amanecer</b>: zona de mayor crecimiento y más reportes.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9 · EL MOMENTO MÁGICO / DEMO ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="09 Demo en vivo">
+    <div class="inner">
+      <div class="demo-wrap">
+        <div>
+          <div class="eyebrow anim">Demostración en vivo</div>
+          <h2 class="t-lg anim" style="--d:90;margin-top:.35em;max-width:16ch">El vecino reporta. Usted lo ve aparecer al instante</h2>
+          <div class="flow" style="margin-top:clamp(18px,3vmin,34px)">
+            <div class="flow-step anim" style="--d:200"><span class="n">1</span><div class="tx"><h4>El vecino reporta un bache en Nuevo Amanecer</h4><p>Con foto y ubicación, por WhatsApp, en segundos.</p></div></div>
+            <div class="flow-conn"></div>
+            <div class="flow-step anim" style="--d:300"><span class="n">2</span><div class="tx"><h4>Aparece en el mapa del Alcalde</h4><p>Sin intermediarios, sin esperar. En tiempo real.</p></div></div>
+          </div>
+        </div>
+        <div class="anim" style="--d:260">
+          <div class="qr-card">
+            <div class="qlabel">Véalo ahora, desde su teléfono</div>
+            <img id="qrMain" src="uploads/qr-sanjose.png" alt="Código QR a tatoroca.github.io/san-jose-inteligente" />
+            <div class="url">tatoroca.github.io/san-jose-inteligente</div>
+            <div class="live-row"><span class="badge live" style="padding:.3em .7em"><span class="dot"></span>Funcionando ahora mismo</span></div>
+            <div class="sub">Escanee el código y haga un reporte real durante esta reunión.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10 · EVIDENCIA ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="10 Respaldo evidencia">
+    <div class="inner">
+      <div class="eyebrow anim">Esto ya no es futuro</div>
+      <h2 class="t-lg anim" style="--d:80;margin-top:.3em;max-width:22ch">Los gobiernos serios ya deciden con datos</h2>
+      <div class="cases">
+        <div class="case anim" style="--d:200">
+          <span class="tag">COVID-19 · México</span>
+          <h4>Predijo picos con 10 días de anticipación</h4>
+          <p>Modelos de datos alimentaron el “semáforo epidemiológico” y predijeron picos con 10 días de anticipación.</p>
+          <div class="arrow-line"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>En San José: <b>anticipar la demanda de servicios</b> por el crecimiento turístico y del corredor.</span></div>
+        </div>
+        <div class="case anim" style="--d:280">
+          <span class="tag">Gasto social · ITAM</span>
+          <h4>Dirigir el gasto a quien más lo necesita</h4>
+          <p>IA para estimar mejor la pobreza y asignar recursos con evidencia (caso Colombia), no por intuición.</p>
+          <div class="arrow-line"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>En San José: <b>priorizar salud y servicios por zona</b> según necesidad real.</span></div>
+        </div>
+        <div class="case anim" style="--d:360">
+          <span class="tag">Operación diaria</span>
+          <h4>Clasificación automática de reclamos</h4>
+          <p>La IA ordena y enruta miles de solicitudes, liberando al equipo para resolver, no para clasificar.</p>
+          <div class="arrow-line"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>En San José: <b>clasificar cada reclamo</b> y mandarlo al área correcta, solo.</span></div>
+        </div>
+      </div>
+      <div class="seals anim" style="--d:440">
+        <span class="lbl">Casos presentados en el panel de CONEVAL · con</span>
+        <span class="seal-chip">IBM Consulting</span><span class="sep"></span>
+        <span class="seal-chip">e ITAM</span>
+      </div>
+      <p class="honest anim" style="--d:500">“Esto le da <b>mejor información para decidir</b>, no decide por usted.”</p>
+    </div>
+  </section>
+
+  <!-- ================= 11 · IA RESPONSABLE ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="11 IA responsable">
+    <div class="inner">
+      <div class="eyebrow anim">Su blindaje</div>
+      <h2 class="t-lg anim" style="--d:80;margin-top:.3em;max-width:20ch">Inteligencia artificial responsable</h2>
+      <p class="lede anim" style="--d:150;margin-top:.5em;max-width:56ch">Cuatro compromisos que protegen al Alcalde y a los vecinos. Tecnología que se puede defender frente a cualquiera.</p>
+      <div class="pillars">
+        <div class="pillar anim" style="--d:230"><span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h4>Transparencia y auditabilidad</h4><p>Toda decisión del sistema se explica y se puede revisar.</p></div>
+        <div class="pillar anim" style="--d:300"><span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h4>Privacidad</h4><p>Los datos de los vecinos —incluida su información de salud— son del municipio, alojados de forma segura. <b style="color:var(--gold-bright);font-weight:700">Nunca se venden ni se comparten.</b></p></div>
+        <div class="pillar anim" style="--d:370"><span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><h4>El humano decide</h4><p>La IA filtra y resume; el funcionario decide lo importante.</p></div>
+        <div class="pillar anim" style="--d:440"><span class="ico"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h4>Presencia 100% legítima</h4><p>Nada de bots ni manipulación. Solo gestión real.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 12 · HOJA DE RUTA ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="12 Hoja de ruta">
+    <div class="inner">
+      <div class="rm-grid">
+        <div>
+          <div class="eyebrow anim">La hoja de ruta</div>
+          <h2 class="t-lg anim" style="--d:80;margin-top:.3em;max-width:14ch">Empezamos hoy. Crecemos por fases</h2>
+          <p class="lede anim" style="--d:160;margin-top:.6em;max-width:38ch">Los Reportes, el Panel del Alcalde y la Vitrina de Obras ya están listos. El resto del portal se suma de forma ordenada, sin frenar la gestión.</p>
+        </div>
+        <div class="anim" style="--d:260">
+          <div class="obras">
+            <div class="rm-phase">Fase A · Listo hoy</div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+              <div class="mx"><div class="nm">Reportes ciudadanos</div><div class="ds">Reportes por WhatsApp 24/7: basura, luz, calles.</div></div>
+              <span class="st active">Listo</span>
+            </div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span>
+              <div class="mx"><div class="nm">Panel del Alcalde</div><div class="ds">Mapa en vivo y “dónde actuar primero”.</div></div>
+              <span class="st active">Listo</span>
+            </div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5-3 5 3M5 13h5M5 17h5M14 21V11l5-2v12"/></svg></span>
+              <div class="mx"><div class="nm">Vitrina de Obras</div><div class="ds">Avance de obras y % de ejecución, a la vista.</div></div>
+              <span class="st active">Listo</span>
+            </div>
+            <div class="rm-phase">Fase B · El portal completo</div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h2M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span>
+              <div class="mx"><div class="nm">Trámites en línea</div><div class="ds">Certificados, solicitudes y pagos, sin filas.</div></div>
+              <span class="st soon">En camino</span>
+            </div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><path d="M12 6v6M9 9h6"/></svg></span>
+              <div class="mx"><div class="nm">Salud: ficha y citas</div><div class="ds">Reserva en el hospital municipal y centros de salud.</div></div>
+              <span class="st soon">En camino</span>
+            </div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M21 12a9 9 0 1 1-5-8"/></svg></span>
+              <div class="mx"><div class="nm">Encuestas de satisfacción</div><div class="ds">Mide cada servicio y afina las decisiones.</div></div>
+              <span class="st soon">En camino</span>
+            </div>
+            <div class="rm-mod">
+              <span class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg></span>
+              <div class="mx"><div class="nm">Avisos oficiales</div><div class="ds">Cortes, campañas y alertas a la ciudadanía.</div></div>
+              <span class="st soon">En camino</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 13 · EL PILOTO ================= -->
+  <section class="slide paper" data-theme="paper" data-screen-label="13 El piloto">
+    <div class="inner">
+      <div class="pilot-grid">
+        <div>
+          <div class="eyebrow anim">La propuesta</div>
+          <h2 class="t-lg anim" style="--d:80;margin-top:.3em;max-width:15ch">Empecemos con un piloto. Riesgo casi cero</h2>
+          <div class="pilot-points">
+            <div class="pp anim" style="--d:200"><span class="ico"><svg width="48" height="48" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></span><div><h4>3 semanas</h4><p>De cero a un sistema funcionando en su municipio.</p></div></div>
+            <div class="pp anim" style="--d:270"><span class="ico"><svg width="48" height="48" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.5 8-9 9-5.5-1-9-4-9-9V6l9-3 9 3z"/></svg></span><div><h4>Contratación menor</h4><p>Sin licitación. Un proceso ágil y de bajo costo.</p></div></div>
+            <div class="pp anim" style="--d:340"><span class="ico"><svg width="48" height="48" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M12 7v5l3 2"/></svg></span><div><h4>Si no sirve, no se escala</h4><p>Probamos en chico, medimos, y recién después crecemos.</p></div></div>
+          </div>
+        </div>
+        <div class="anim" style="--d:260">
+          <div class="timeline">
+            <h4>Las 3 semanas</h4>
+            <div class="tl">
+              <div class="tl-item"><div class="wk"><div class="dot">1</div><div class="vert"></div></div><div class="tx"><h5>Puesta en marcha</h5><p>Configuramos los Reportes y el Panel del Alcalde con datos de San José.</p></div></div>
+              <div class="tl-item"><div class="wk"><div class="dot">2</div><div class="vert"></div></div><div class="tx"><h5>Reportes reales</h5><p>Vecinos empiezan a reportar; el equipo atiende desde el panel.</p></div></div>
+              <div class="tl-item"><div class="wk"><div class="dot">3</div></div><div class="tx"><h5>Resultados a la vista</h5><p>Medimos volumen, tiempos y satisfacción. Decidimos juntos el siguiente paso.</p></div></div>
+            </div>
+          </div>
+          <p class="pilot-note anim" style="--d:420"><b>El alcance y la inversión</b> se conversan en la propuesta formal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 14 · POR QUÉ NOXIS ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="14 Por que Noxis">
+    <div class="inner">
+      <div class="why-grid">
+        <div>
+          <div class="eyebrow anim">Por qué Noxis AI</div>
+          <h2 class="t-lg anim" style="--d:80;margin-top:.3em;max-width:15ch">Un socio técnico local, sin etiqueta política</h2>
+          <div class="why-points">
+            <div class="why anim" style="--d:200"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.8M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></span><div><h4>Trabajamos con todos</h4><p>“Si beneficia al vecino, lo hacemos.” Socio técnico, no actor político.</p></div></div>
+            <div class="why anim" style="--d:280"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h4>Equipo local</h4><p>Cercanía, idioma y contexto. Entendemos cómo se gobierna acá.</p></div></div>
+            <div class="why anim" style="--d:360"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V7z"/></svg></span><div><h4>Queda como activo del municipio</h4><p>El sistema y los datos permanecen, aunque cambie la gestión.</p></div></div>
+          </div>
+        </div>
+        <div class="anim" style="--d:260">
+          <div class="noxis-card">
+            <p class="q">“Si la idea es buena y <b>beneficia a la gente</b>, la hacemos.”</p>
+            <span class="by">Diego Caballero, Alcalde de San José</span>
+            <div class="noxis-sig"><img src="uploads/noxis-logo-blanco.png" alt="Noxis AI" /><span>Compartimos su visión. · Noxis AI, socio técnico</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 15 · PRÓXIMO PASO ================= -->
+  <section class="slide dark" data-theme="dark" data-screen-label="15 Proximo paso">
+    <div class="inner">
+      <div class="eyebrow anim">El próximo paso</div>
+      <h2 class="t-xl anim" style="--d:80;margin-top:.3em">Empecemos con un <span class="gold">piloto chico</span></h2>
+      <div class="ask-list">
+        <div class="ask anim" style="--d:200"><span class="n">1</span><div><h4>Un sí a un piloto, con fecha</h4><p>Definimos hoy una fecha de arranque para las 3 semanas.</p></div></div>
+        <div class="ask anim" style="--d:270"><span class="n">2</span><div><h4>Presentarnos al responsable de TI / Atención Ciudadana / Salud</h4><p>Para coordinar la puesta en marcha técnica.</p></div></div>
+        <div class="ask anim" style="--d:340"><span class="n">3</span><div><h4>Una segunda reunión para la propuesta formal</h4><p>Con alcance, plazos e inversión por escrito.</p></div></div>
+      </div>
+      <div class="close-bar anim" style="--d:420">
+        <div class="big">“Empecemos con un piloto chico”<br/><span style="font-size:.62em;color:var(--steel);font-family:var(--sans);font-weight:400">Lo demás, lo construimos juntos</span></div>
+        <div class="contact">
+          <div class="qr-mini"><img id="qrMini" src="uploads/qr-sanjose.png" alt="Código QR a tatoroca.github.io/san-jose-inteligente" /></div>
+          <div class="ct"><b>Noxis&nbsp;AI</b><a href="https://tatoroca.github.io/san-jose-inteligente">tatoroca.github.io/san-jose-inteligente</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== CHROME ===================== -->
+<div id="progress" class="chrome"><i></i></div>
+<div id="nav" class="chrome">
+  <button class="navbtn" id="prevBtn" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="navbtn" id="fsBtn" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="navbtn" id="nextBtn" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div id="counter" class="chrome"><b id="cNow">01</b> / <span id="cTot">15</span></div>
+<div id="brandmark" class="chrome"><img id="bmLogo" src="uploads/noxis-logo-blanco.png" alt="" />Noxis AI</div>
+<div class="arrowzone left" id="azLeft"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div>
+<div class="arrowzone right" id="azRight"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+<div id="hint"><kbd>←</kbd><kbd>→</kbd> para navegar</div>
+
+<!-- ===================== THUMBNAIL for bundler ===================== -->
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#24070a"/><circle cx="50" cy="42" r="20" fill="none" stroke="#ca794a" stroke-width="3"/><path d="M50 30v24M40 42h20" stroke="#ca794a" stroke-width="3" stroke-linecap="round"/><text x="50" y="80" font-family="Georgia,serif" font-size="10" fill="#e4a47f" text-anchor="middle" font-weight="bold">SAN JOSÉ</text></svg>
+</template>
+
+<script>
+(function(){
+  "use strict";
+  /* =================== QR (byte mode, Version 3, EC level M) =================== */
+  function buildQR(str){
+    var EXP=new Array(512),LOG=new Array(256),x=1,i;
+    for(i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D;}
+    for(i=255;i<512;i++)EXP[i]=EXP[i-255];
+    function gmul(a,b){return (a===0||b===0)?0:EXP[LOG[a]+LOG[b]];}
+    function rsGen(n){var g=[1],j,k,g2;for(k=0;k<n;k++){g2=new Array(g.length+1);for(j=0;j<g2.length;j++)g2[j]=0;for(j=0;j<g.length;j++){g2[j]^=g[j];g2[j+1]^=gmul(g[j],EXP[k]);}g=g2;}return g;}
+    function rsEnc(data,nsym){var gen=rsGen(nsym),res=data.slice(),j,k,c;for(k=0;k<nsym;k++)res.push(0);for(k=0;k<data.length;k++){c=res[k];if(c!==0)for(j=0;j<gen.length;j++)res[k+j]^=gmul(gen[j],c);}return res.slice(data.length);}
+    var utf=unescape(encodeURIComponent(str)),bytes=[];
+    for(i=0;i<utf.length;i++)bytes.push(utf.charCodeAt(i));
+    var DATA_CW=44,EC_CW=26,TOTAL=DATA_CW*8,bits=[];
+    function put(v,l){for(var b=l-1;b>=0;b--)bits.push((v>>b)&1);}
+    put(4,4);put(bytes.length,8);for(i=0;i<bytes.length;i++)put(bytes[i],8);
+    put(0,Math.min(4,TOTAL-bits.length));
+    while(bits.length%8!==0)bits.push(0);
+    var pad=[0xEC,0x11],pi=0;while(bits.length<TOTAL){put(pad[pi%2],8);pi++;}
+    var dataCW=[],v;for(i=0;i<bits.length;i+=8){v=0;for(var j=0;j<8;j++)v=(v<<1)|bits[i+j];dataCW.push(v);}
+    var ecCW=rsEnc(dataCW,EC_CW),all=dataCW.concat(ecCW),N=29;
+    var mod=[];for(i=0;i<N;i++){mod.push(new Array(N).fill(null));}
+    function probe(r,c){for(var dr=-1;dr<=7;dr++)for(var dc=-1;dc<=7;dc++){var rr=r+dr,cc=c+dc;if(rr<0||rr>=N||cc<0||cc>=N)continue;var on=(0<=dr&&dr<=6&&(dc===0||dc===6))||(0<=dc&&dc<=6&&(dr===0||dr===6))||(2<=dr&&dr<=4&&2<=dc&&dc<=4);mod[rr][cc]=on;}}
+    probe(0,0);probe(N-7,0);probe(0,N-7);
+    var POS=[6,22],a,b;for(a=0;a<POS.length;a++)for(b=0;b<POS.length;b++){var r=POS[a],c=POS[b];if(mod[r][c]!==null)continue;for(var dr=-2;dr<=2;dr++)for(var dc=-2;dc<=2;dc++)mod[r+dr][c+dc]=(dr===-2||dr===2||dc===-2||dc===2||(dr===0&&dc===0));}
+    for(i=8;i<N-8;i++){if(mod[i][6]===null)mod[i][6]=(i%2===0);if(mod[6][i]===null)mod[6][i]=(i%2===0);}
+    function gm(p,ii,jj){switch(p){case 0:return (ii+jj)%2===0;case 1:return ii%2===0;case 2:return jj%3===0;case 3:return (ii+jj)%3===0;case 4:return (Math.floor(ii/2)+Math.floor(jj/3))%2===0;case 5:return (ii*jj)%2+(ii*jj)%3===0;case 6:return ((ii*jj)%2+(ii*jj)%3)%2===0;default:return ((ii*jj)%3+(ii+jj)%2)%2===0;}}
+    function bd(d){var n=0;while(d!==0){n++;d>>>=1;}return n;}
+    var G15=0x537,G15M=0x5412;
+    function fmt(d5){var d=d5<<10;while(bd(d)-bd(G15)>=0)d^=(G15<<(bd(d)-bd(G15)));return ((d5<<10)|d)^G15M;}
+    function setFmt(p,t){var fb=fmt((0<<3)|p),k,m;for(k=0;k<15;k++){m=((fb>>k)&1)===1;if(k<6)t[k][8]=m;else if(k<8)t[k+1][8]=m;else t[N-15+k][8]=m;}for(k=0;k<15;k++){m=((fb>>k)&1)===1;if(k<8)t[8][N-k-1]=m;else if(k<9)t[8][15-k-1+1]=m;else t[8][15-k-1]=m;}t[N-8][8]=true;}
+    function mapData(p,t){var inc=-1,row=N-1,bi=7,by=0,col,cc2,dark,mk;for(col=N-1;col>0;col-=2){if(col===6)col-=1;for(;;){for(cc2=0;cc2<2;cc2++){if(t[row][col-cc2]===null){dark=false;if(by<all.length)dark=((all[by]>>>bi)&1)===1;if(gm(p,row,col-cc2))dark=!dark;t[row][col-cc2]=dark;bi--;if(bi===-1){by++;bi=7;}}}row+=inc;if(row<0||row>=N){row-=inc;inc=-inc;break;}}}}
+    function lost(m){var L=0,r,c,d,same,dr,dc,rr,cc,cnt,dark=0;
+      for(r=0;r<N;r++)for(c=0;c<N;c++){same=0;d=m[r][c];for(dr=-1;dr<=1;dr++)for(dc=-1;dc<=1;dc++){if(dr===0&&dc===0)continue;rr=r+dr;cc=c+dc;if(rr<0||rr>=N||cc<0||cc>=N)continue;if(m[rr][cc]===d)same++;}if(same>5)L+=3+same-5;}
+      for(r=0;r<N-1;r++)for(c=0;c<N-1;c++){cnt=0;if(m[r][c])cnt++;if(m[r+1][c])cnt++;if(m[r][c+1])cnt++;if(m[r+1][c+1])cnt++;if(cnt===0||cnt===4)L+=3;}
+      for(r=0;r<N;r++)for(c=0;c<N-6;c++){if(m[r][c]&&!m[r][c+1]&&m[r][c+2]&&m[r][c+3]&&m[r][c+4]&&!m[r][c+5]&&m[r][c+6])L+=40;}
+      for(c=0;c<N;c++)for(r=0;r<N-6;r++){if(m[r][c]&&!m[r+1][c]&&m[r+2][c]&&m[r+3][c]&&m[r+4][c]&&!m[r+5][c]&&m[r+6][c])L+=40;}
+      for(r=0;r<N;r++)for(c=0;c<N;c++)if(m[r][c])dark++;
+      L+=Math.floor(Math.abs(100*dark/(N*N)-50)/5)*10;return L;}
+    var best=null,bestL=Infinity,p;
+    for(p=0;p<8;p++){var t=[];for(i=0;i<N;i++)t.push(mod[i].slice());mapData(p,t);setFmt(p,t);var l=lost(t);if(l<bestL){bestL=l;best=t;}}
+    return {m:best,n:N};
+  }
+  function drawQR(canvas,q){
+    var N=q.n,quiet=4,total=N+quiet*2,scale=Math.max(4,Math.floor(360/total));
+    canvas.width=total*scale;canvas.height=total*scale;
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#2a0e11";
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++){if(q.m[r][c])ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);}
+  }
+  /* QR ahora es imagen estática (uploads/qr-sanjose.png), generada con librería y verificada por decodificación. */
+
+  /* =================== DECK NAVIGATION =================== */
+  var slides=Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total=slides.length, cur=0;
+  var elNow=document.getElementById("cNow"), elTot=document.getElementById("cTot"), bar=document.querySelector("#progress > i");
+  var bmLogo=document.getElementById("bmLogo");
+  elTot.textContent=String(total).padStart(2,"0");
+
+  function pad2(n){return String(n+1).padStart(2,"0");}
+  function applyChromeTheme(){
+    var t=slides[cur].getAttribute("data-theme");
+    document.body.classList.toggle("is-light-chrome", t==="paper");
+    var R = (window.__resources||{});
+    bmLogo.src = (t==="paper") ? (R.logoNegro||"uploads/noxis-logo-negro.png") : (R.logoBlanco||"uploads/noxis-logo-blanco.png");
+  }
+  function show(n,dir){
+    n=Math.max(0,Math.min(total-1,n));
+    if(n===cur && slides[cur].classList.contains("is-active")) return;
+    slides.forEach(function(s,i){
+      s.classList.remove("is-active","is-prev");
+      if(i===n)s.classList.add("is-active");
+      else if(i<n)s.classList.add("is-prev");
+    });
+    cur=n;
+    elNow.textContent=pad2(cur);
+    bar.style.width=((cur+1)/total*100)+"%";
+    applyChromeTheme();
+    try{localStorage.setItem("sanjose_slide",String(cur));}catch(e){}
+  }
+  function next(){show(cur+1);}
+  function prev(){show(cur-1);}
+
+  document.getElementById("nextBtn").addEventListener("click",next);
+  document.getElementById("prevBtn").addEventListener("click",prev);
+  document.getElementById("azRight").addEventListener("click",next);
+  document.getElementById("azLeft").addEventListener("click",prev);
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();next();}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev();}
+    else if(e.key==="Home"){e.preventDefault();show(0);}
+    else if(e.key==="End"){e.preventDefault();show(total-1);}
+    else if(e.key==="f"||e.key==="F"){toggleFs();}
+  });
+
+  /* fullscreen */
+  function toggleFs(){
+    var d=document.documentElement;
+    if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);}
+    else{(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);}
+  }
+  document.getElementById("fsBtn").addEventListener("click",toggleFs);
+
+  /* touch swipe (horizontal-dominant so vertical scroll still works) */
+  var tsx=0,tsy=0,tracking=false;
+  document.addEventListener("touchstart",function(e){if(e.touches.length!==1)return;tsx=e.touches[0].clientX;tsy=e.touches[0].clientY;tracking=true;},{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(!tracking)return;tracking=false;
+    var dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0)next(); else prev(); }
+  },{passive:true});
+
+  /* hint auto-hide */
+  var hint=document.getElementById("hint");
+  setTimeout(function(){if(hint)hint.style.opacity="0";},4200);
+  document.addEventListener("keydown",function(){if(hint)hint.style.opacity="0";},{once:true});
+
+  /* restore position */
+  var saved=0;
+  try{saved=parseInt(localStorage.getItem("sanjose_slide")||"0",10)||0;}catch(e){}
+  show(saved);
+  applyChromeTheme();
+
+  /* live counter flourish on dashboard slide */
+  var cReport=document.getElementById("cReport");
+  if(cReport){
+    var base=128;
+    setInterval(function(){
+      if(!slides[5].classList.contains("is-active"))return;
+      base+=Math.floor(Math.random()*2);
+      cReport.textContent=String(base);
+    },2600);
+  }
+})();
+</script>
+</body>
+</html>
